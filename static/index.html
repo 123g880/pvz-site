@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПВЗ под ключ — открываем ваш пункт выдачи заказов</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ГЛОБАЛЬНЫЙ ЗАМЫЛЕННЫЙ ФОН НА ВСЮ СТРАНИЦУ -->
+  <div class="page-bg-decor" aria-hidden="true">
+    <div class="bg-blob bg-blob--1"></div>
+    <div class="bg-blob bg-blob--2"></div>
+    <div class="bg-blob bg-blob--3"></div>
+    <div class="bg-blob bg-blob--4"></div>
+
+    <!-- 30 ЗАМЫЛЕННЫХ ИКОНОК ПО ВСЕЙ ВЫСОТЕ СТРАНИЦЫ -->
+    <svg class="bg-icon bg-icon--1" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    <svg class="bg-icon bg-icon--2" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h2M9 13h2M9 17h2"/></svg>
+    <svg class="bg-icon bg-icon--3" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <svg class="bg-icon bg-icon--4" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+    <svg class="bg-icon bg-icon--5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <svg class="bg-icon bg-icon--6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+    <svg class="bg-icon bg-icon--7" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+    <svg class="bg-icon bg-icon--8" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
+    <svg class="bg-icon bg-icon--9" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+    <svg class="bg-icon bg-icon--10" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/></svg>
+    <svg class="bg-icon bg-icon--11" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>
+    <svg class="bg-icon bg-icon--12" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>
+    <svg class="bg-icon bg-icon--13" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+    <svg class="bg-icon bg-icon--14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
+    <svg class="bg-icon bg-icon--15" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+    <svg class="bg-icon bg-icon--16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/></svg>
+    <svg class="bg-icon bg-icon--17" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>
+    <svg class="bg-icon bg-icon--18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+    <svg class="bg-icon bg-icon--19" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
+    <svg class="bg-icon bg-icon--20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+    <svg class="bg-icon bg-icon--21" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/></svg>
+    <svg class="bg-icon bg-icon--22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>
+    <svg class="bg-icon bg-icon--23" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>
+    <svg class="bg-icon bg-icon--24" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+    <svg class="bg-icon bg-icon--25" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
+    <svg class="bg-icon bg-icon--26" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+    <svg class="bg-icon bg-icon--27" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/></svg>
+    <svg class="bg-icon bg-icon--28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/></svg>
+    <svg class="bg-icon bg-icon--29" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+    <svg class="bg-icon bg-icon--30" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3"/></svg>
+  </div>
+
+  <div class="site-shell">
+    <!-- ШАПКА -->
+    <header class="header">
+      <div class="container header__container">
+        <a href="#" class="header__logo">
+          <span class="logo__text">ПВЗ<span class="logo__highlight">ПОДКЛЮЧ</span></span>
+        </a>
+        <nav class="header__nav">
+          <ul class="nav__list">
+            <li class="nav__item"><a href="#about" class="nav__link">О нас</a></li>
+            <li class="nav__item"><a href="#services" class="nav__link">Услуги</a></li>
+            <li class="nav__item"><a href="#pricing" class="nav__link">Тарифы</a></li>
+            <li class="nav__item"><a href="#cases" class="nav__link">Кейсы</a></li>
+            <li class="nav__item"><a href="#contacts" class="nav__link">Контакты</a></li>
+          </ul>
+        </nav>
+        <div class="header__actions">
+          <a href="tel:+70000000000" class="header__phone">+7 (XXX) XXX-XX-XX</a>
+          <button class="btn btn-sm modal-trigger">Заказать звонок</button>
+        </div>
+        <button class="header__burger" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. HERO -->
+      <section class="hero" id="hero">
+        <div class="container hero__container">
+          <div class="hero__content">
+            <h1>ПВЗ под ключ — открываем ваш пункт выдачи заказов</h1>
+            <p class="hero__description">
+              Строим и запускаем пункты выдачи <span class="highlight-text">Wildberries</span>, <span class="highlight-text">OZON</span>, <span class="highlight-text">Yandex Market</span> и <span class="highlight-text">Avito</span> с нуля. Полный цикл: от пустого помещения до первого клиента. Работаем по всей России.
+            </p>
+            <div class="hero__buttons">
+              <button class="btn modal-trigger" data-title="Рассчитать стоимость">Рассчитать стоимость</button>
+              <a href="#pricing" class="btn btn-secondary">Смотреть тарифы</a>
+            </div>
+          </div>
+          <div class="hero__media">
+            <!-- ПЕРСОНАЖ: МЕНЕДЖЕР ОБЛОКАЧИВАЕТСЯ НА РАМКУ -->
+            <img src="img/Менеджер_поза(облокачивается).png" alt="Менеджер проектов ПВЗ" class="mascot-figure mascot-figure--hero-lean">
+            <div class="hero__image-wrapper">
+              <img src="img/hero.jpg" alt="Пункт выдачи заказов" class="hero__image">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. О НАС -->
+      <section class="about" id="about">
+        <div class="container">
+          <div class="badge">О НАС</div>
+          <h2>Три этапа — один результат</h2>
+          <p class="section-lead">
+            Мы берём на себя всё: от проектирования и ремонта до брендирования, оснащения и запуска. Вы получаете готовый к работе ПВЗ, соответствующий требованиям маркетплейса.
+          </p>
+
+          <div class="steps">
+            <div class="step-card">
+              <div class="step-card__arrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </div>
+              <h3>Дизайн и ремонт</h3>
+              <p>Планировка, ремонт, электрика, отделка — создаём пространство, готовое к брендированию</p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__arrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+              </div>
+              <h3>Брендинг и оборудование</h3>
+              <p>Стеллажи, мебель, вывески, камеры, фирменный стиль — всё под требования платформы</p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-card__arrow">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-3.05 11a22.35 22.35 0 0 1-3.95 2z"></path></svg>
+              </div>
+              <h3>Запуск и поддержка</h3>
+              <p>Согласование, монтаж, проверка — открываем ПВЗ и сопровождаем на старте</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. УСЛУГИ -->
+      <section class="services" id="services">
+        <div class="container">
+          <div class="badge">УСЛУГИ</div>
+          <h2>Что входит в работу</h2>
+
+          <div class="services__grid">
+            <div class="service-card service-card--has-mascot">
+              <!-- ПЕРСОНАЖ: РАБОЧИЙ СТОИТ -->
+              <img src="img/Рабочий_поза(стоит).png" alt="Мастер по ремонту" class="mascot-figure mascot-figure--service-top">
+              
+              <div class="service-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent-main)" stroke-width="2.5"><path d="M2 22h20L12 2z"/></svg></div>
+              <div><h3>Подготовка планировки</h3><p>Разрабатываем оптимальную расстановку с учётом требований маркетплейса и площади помещения</p></div>
+            </div>
+            <div class="service-card">
+              <div class="service-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent-main)" stroke-width="2.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+              <div><h3>Ремонт и отделка</h3><p>Косметический или капитальный ремонт: стяжка, стены, плитка, покраска, потолки, обои</p></div>
+            </div>
+            <div class="service-card">
+              <div class="service-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent-main)" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <div><h3>Электрика и водоснабжение</h3><p>Прокладка проводки, установка розеток, освещения и водоснабжения по нормативам</p></div>
+            </div>
+            <div class="service-card">
+              <div class="service-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent-main)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M15 9.354a4 4 0 1 0 0 5.292"/></svg></div>
+              <div><h3>Брендинг и вывески</h3><p>Фирменная навигация, вывески, логотипы — согласовываем с маркетплейсом и монтируем</p></div>
+            </div>
+            <div class="service-card">
+              <div class="service-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent-main)" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+              <div><h3>Камеры и безопасность</h3><p>Установка систем видеонаблюдения и электронных замков для защиты помещения</p></div>
+            </div>
+            <div class="service-card">
+              <div class="service-card__icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent-main)" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div>
+              <div><h3>Мебель и стеллажи</h3><p>Подбор, заказ и сборка торгового оборудования — стеллажи, столы, зоны выдачи</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. ТАРИФЫ -->
+      <section class="pricing" id="pricing">
+        <div class="container">
+          <div class="badge">ТАРИФЫ</div>
+          <h2>Линейка «Субсидия»</h2>
+          <p class="section-lead">Косметический ремонт и подготовка помещения под ПВЗ. Оптимально для помещений, не требующих капитальных работ.</p>
+          <div class="table-responsive">
+            <table class="tariff-table">
+              <thead><tr><th class="th-left">Услуга</th><th>Базовый</th><th>Медиум</th><th>Премиум</th></tr></thead>
+              <tbody>
+                <tr><td>Подготовка планировки</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Косметический ремонт + стены</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Поклейка обоев</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Электрика</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Сборка мебели и стеллажей</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Установка брендинга</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Заказ материалов мебели</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Установка вывесок</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+                <tr><td>Установка камер</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+                <tr><td>Согласование вывесок</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+                <tr><td>Электронный замок</td><td class="dash">—</td><td class="dash">—</td><td class="text-note">по желанию</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="badge mt-large">ТАРИФЫ</div>
+          <h2>Линейка «Бетон»</h2>
+          <p class="section-lead">Капитальный ремонт с нуля. Подходит для помещений без отделки или требующих серьёзных работ: стяжка, стены, плитка, потолок.</p>
+          <div class="table-responsive">
+            <table class="tariff-table">
+              <thead><tr><th class="th-left">Услуга</th><th>Базовый</th><th>Медиум</th><th>Премиум</th></tr></thead>
+              <tbody>
+                <tr><td>Подготовка планировки</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Стяжка, стены, плитка</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Покраска, потолок</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Электрика и водоснабжение</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Сборка мебели и стеллажей</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Установка брендинга</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Заказ материалов мебели</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Установка вывесок и камер</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+                <tr><td>Подготовка и согласование проектов</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+                <tr><td>Электронный замок</td><td class="dash">—</td><td class="dash">—</td><td class="text-note">по желанию</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="badge mt-large">СРАВНЕНИЕ</div>
+          <h2>Какой тариф выбрать?</h2>
+          <p class="section-lead">Сравните линейки и выберите подходящий вариант в зависимости от состояния вашего помещения.</p>
+          <div class="comparison">
+            <div class="comparison__col">
+              <div class="comparison__bubble"><strong>Сравнение двух линеек тарифов:</strong><br><strong>Субсидия</strong> — косметический ремонт (обои, покраска, электрика), подходит для готовых помещений</div>
+              <div class="comparison__cards">
+                <div class="comp-card"><div class="comp-card__num">1</div><div class="comp-card__title">Базовый</div><div class="comp-card__sub">(только ремонт)</div></div>
+                <div class="comp-card"><div class="comp-card__num">2</div><div class="comp-card__title">Медиум</div><div class="comp-card__sub">(ремонт + мебель)</div></div>
+                <div class="comp-card"><div class="comp-card__num">3</div><div class="comp-card__title">Премиум</div><div class="comp-card__sub">(полный цикл)</div></div>
+              </div>
+            </div>
+            <div class="comparison__divider"></div>
+            <div class="comparison__col">
+              <div class="comparison__bubble"><strong>Сравнение двух линеек тарифов:</strong><br><strong>Бетон</strong> — капитальный ремонт (стяжка, стены, плитка), для помещений без отделки</div>
+              <div class="comparison__cards">
+                <div class="comp-card"><div class="comp-card__num">1</div><div class="comp-card__title">Базовый</div><div class="comp-card__sub">(только ремонт)</div></div>
+                <div class="comp-card"><div class="comp-card__num">2</div><div class="comp-card__title">Медиум</div><div class="comp-card__sub">(ремонт + мебель)</div></div>
+                <div class="comp-card"><div class="comp-card__num">3</div><div class="comp-card__title">Премиум</div><div class="comp-card__sub">(полный цикл)</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-banner">
+            <div class="callout-banner__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--c-accent-main)" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <div class="callout-banner__text">Не уверены, какой тариф подходит? Оставьте заявку — наш специалист бесплатно оценит помещение и подберёт решение.</div>
+            
+            <!-- ПЕРСОНАЖ: МЕНЕДЖЕР ВЫГЛЯДЫВАЕТ ИЗ-ЗА БАННЕРА -->
+            <img src="img/Менеджер_поза(выглядывает).png" alt="Консультант по тарифам" class="mascot-figure mascot-figure--banner-peek">
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. КЕЙСЫ И ФОТО -->
+      <section class="cases-outer" id="cases">
+        <div class="container">
+          <div class="cases-wrapper">
+            <div class="badge">КЕЙСЫ</div>
+            <h2>Примеры готовых работ</h2>
+            <p class="section-lead">Каждый объект — это реальный проект с фото до и после.</p>
+
+            <div class="cases__grid">
+              <div class="case-card">
+                <div class="case-card__header">
+                  <h3>OZON</h3>
+                  <span class="brand-tag">OZON</span>
+                </div>
+                <p>Капитальный ремонт 45 м², брендирование, стеллажи, камеры, вывеска. Срок: 18 дней.</p>
+              </div>
+
+              <div class="case-card">
+                <div class="case-card__header">
+                  <h3>Wildberries</h3>
+                  <span class="brand-tag">WILDBERRIES</span>
+                </div>
+                <p>Косметический ремонт 30 м², сборка мебели, установка фирменного стиля. Срок: 10 дней.</p>
+              </div>
+
+              <div class="case-card">
+                <div class="case-card__header">
+                  <h3>Yandex Market</h3>
+                  <span class="brand-tag">YANDEX MARKET</span>
+                </div>
+                <p>Полный цикл «Бетон Премиум»: стяжка, стены, электрика, брендинг. Срок: 25 дней.</p>
+              </div>
+
+              <div class="case-card">
+                <div class="case-card__header">
+                  <h3>Avito</h3>
+                  <span class="brand-tag">AVITO</span>
+                </div>
+                <p>Ремонт и оснащение 60 м², установка видеонаблюдения, электронного замка. Срок: 20 дней.</p>
+              </div>
+            </div>
+
+            <div class="badge mt-large">КЕЙСЫ</div>
+            <h2>Фото готовых объектов</h2>
+            <p class="section-lead">Реальные проекты — от пустого помещения до работающего пункта выдачи.</p>
+            
+            <div class="gallery__grid">
+              <div class="gallery__item">
+                <img src="img/pvz-1.jpg" alt="ПВЗ Фото 1">
+              </div>
+              <div class="gallery__item">
+                <img src="img/pvz-2.jpg" alt="ПВЗ Фото 2">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. КОНТАКТЫ -->
+      <section class="contacts" id="contacts">
+        <div class="container">
+          <div class="badge">КОНТАКТЫ</div>
+          <h2>Готовы открыть ваш ПВЗ?</h2>
+          <p class="section-lead">Оставьте заявку — мы бесплатно оценим помещение, подберём тариф и рассчитаем стоимость.</p>
+          <div class="contacts__grid">
+            <div class="contact-card">
+              <!-- ПЕРСОНАЖ: РАБОЧИЙ ОБЛОКАЧИВАЕТСЯ НА КАРТОЧКУ -->
+              <img src="img/Рабочий_поза(облокачивается).png" alt="Мастер готовый выехать" class="mascot-figure mascot-figure--contact-lean">
+
+              <h3>Свяжитесь с нами</h3>
+              <ul class="contact-card__list">
+                <li class="contact-card__item"><span class="icon">📞</span><div><strong>Телефон:</strong> +7 (XXX) XXX-XX-XX</div></li>
+                <li class="contact-card__item"><span class="icon">✉️</span><div><strong>Email:</strong> info@pvz-pod-klych.ru</div></li>
+                <li class="contact-card__item"><span class="icon">💬</span><div><strong>Мессенджеры:</strong> WhatsApp, Telegram</div></li>
+                <li class="contact-card__item"><span class="icon">🕒</span><div><strong>Работаем</strong> Пн–Пт с 9:00 до 19:00</div></li>
+              </ul>
+            </div>
+            <div class="contacts__form-block">
+              <h3>Форма заявки</h3>
+              <p>Укажите город, площадь помещения и желаемый маркетплейс — мы перезвоним в течение 30 минут.</p>
+              <div class="contacts__buttons">
+                <button class="btn modal-trigger" data-title="Оставить заявку">Оставить заявку</button>
+                <button class="btn btn-secondary modal-trigger" data-title="Скачать прайс">Скачать прайс</button>
+              </div>
+              <p class="form-disclaimer">Нажимая кнопку, вы даёте согласие на обработку персональных данных согласно <a class="privacy-trigger">Политике конфиденциальности</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer">
+      <div class="container footer__container">
+        <div>© 2026 ПВЗ под ключ. Все права защищены.</div>
+        <div class="footer__links">
+          <a class="privacy-trigger">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ФОРМЫ -->
+  <div class="modal" id="modal-form">
+    <div class="modal__overlay"></div>
+    <div class="modal__content">
+      <button class="modal__close">&times;</button>
+      <h3 class="modal__title" id="modal-title">Оставить заявку</h3>
+      <p class="modal__subtitle">Заполните форму и наш менеджер свяжется с вами в течение 15 минут</p>
+      <form class="lead-form" id="lead-form">
+        <div class="form-group"><input type="text" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name"></div>
+        <div class="form-group">
+  <input 
+    type="tel" 
+    id="phone" 
+    name="phone" 
+    class="form-input" 
+    placeholder="Телефон (пример 79991234567)" 
+    inputmode="numeric"
+    maxlength="11"
+    required 
+    autocomplete="tel"
+  >
+  <small id="phone-error" class="phone-error">
+    Некорректно введён номер (необходимо 10–11 цифр)
+  </small>
+</div>
+        <div class="form-group"><input type="text" name="city_area" class="form-input" placeholder="Город и площадь помещения" autocomplete="off"></div>
+        <button type="submit" class="btn btn-full" id="lead-submit">Отправить заявку</button>
+        <p class="form-disclaimer">Нажимая кнопку, вы соглашаетесь с <a class="privacy-trigger">Политикой конфиденциальности</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНОЕ ОКНО ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ -->
+  <div class="modal" id="modal-privacy">
+    <div class="modal__overlay"></div>
+    <div class="modal__content modal__content--privacy">
+      <button class="modal__close">&times;</button>
+      <button class="privacy-back-btn modal__close-btn">← Вернуться на сайт</button>
+      
+      <div class="privacy-text">
+        <h2>Политика конфиденциальности</h2>
+        <p><strong>Пользовательское соглашение и политика обработки персональных данных</strong></p>
+        
+        <h3>1. Общие положения</h3>
+        <p>Настоящая политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 №152-ФЗ «О персональных данных» и определяет порядок обработки персональных данных и меры по обеспечению безопасности персональных данных, предпринимаемые Индивидуальным предпринимателем Сидоровым Артуром Юрьевичем (далее – Оператор).</p>
+        <p>1.1. Оператор ставит своей важнейшей целью и условием осуществления своей деятельности соблюдение прав и свобод человека и гражданина при обработке его персональных данных, в том числе защиты прав на неприкосновенность частной жизни, личную и семейную тайну.</p>
+        <p>1.2. Настоящая политика Оператора в отношении обработки персональных данных (далее – Политика) применяется ко всей информации, которую Оператор может получить о посетителях веб-сайта.</p>
+
+        <h3>2. Основные понятия, используемые в Политике</h3>
+        <p>2.1. Автоматизированная обработка персональных данных – обработка персональных данных с помощью средств вычислительной техники.</p>
+        <p>2.2. Блокирование персональных данных – временное прекращение обработки персональных данных (за исключением случаев, если обработка необходима для уточнения персональных данных).</p>
+        <p>2.3. Веб-сайт – совокупность графических и информационных материалов, а также программ для ЭВМ и баз данных, обеспечивающих их доступность в сети Интернет.</p>
+        <p>2.4. Информационная система персональных данных – совокупность содержащихся в базах данных персональных данных и обеспечивающих их обработку информационных технологий и технических средств.</p>
+        <p>2.5. Обезличивание персональных данных – действия, в результате которых невозможно определить без использования дополнительной информации принадлежность персональных данных конкретному Пользователю или иному субъекту персональных данных.</p>
+        <p>2.6. Обработка персональных данных – любое действие (операция) или совокупность действий (операций), совершаемые с использованием средств автоматизации или без использования таких средств с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (распространение, предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.</p>
+        <p>2.7. Оператор – физическое лицо, самостоятельно или совместно с другими лицами организующие и (или) осуществляющие обработку персональных данных, а также определяющие цели обработки персональных данных, состав персональных данных, подлежащих обработке, действия (операции), совершаемые с персональными данными.</p>
+        <p>2.8. ПВЗ – пункт выдачи заказов.</p>
+        <p>2.9. Персональные данные – любая информация, относящаяся прямо или косвенно к определённому или определяемому Пользователю веб-сайта.</p>
+        <p>2.10. Пользователь – любой посетитель веб-сайта.</p>
+        <p>2.11. Предоставление персональных данных – действия, направленные на раскрытие персональных данных определённому лицу или определённому кругу лиц.</p>
+        <p>2.12. Распространение персональных данных – любые действия, направленные на раскрытие персональных данных неопределённому кругу лиц (передача персональных данных) или на ознакомление с персональными данными неограниченного круга лиц.</p>
+        <p>2.13. Трансграничная передача персональных данных – передача персональных данных на территорию иностранного государства органу власти иностранного государства, иностранному физическому или юридическому лицу.</p>
+        <p>2.14. Уничтожение персональных данных – любые действия, в результате которых персональные данные уничтожаются безвозвратно с невозможностью дальнейшего восстановления содержания персональных данных в информационной системе персональных данных.</p>
+
+        <h3>3. Оператор может обрабатывать следующие персональные данные Пользователя</h3>
+        <p>3.1. Фамилия, имя, отчество.</p>
+        <p>3.2. Адрес электронной почты.</p>
+        <p>3.3. Номера телефонов.</p>
+        <p>3.4. Сведения о местонахождении объектов ПВЗ (город, адрес), в отношении которых запрашивается управление или консультация.</p>
+        <p>Также на сайте происходит сбор и обработка обезличенных данных о посетителях (в т.ч. файлов «cookie») с помощью сервисов интернет-статистики (Яндекс.Метрика, Google Analytics и других).</p>
+
+        <h3>4. Цели обработки персональных данных</h3>
+        <p>4.1. Цель обработки персональных данных Пользователя:</p>
+        <ul>
+          <li>Установление деловых контактов и ведение переговоров о передаче пунктов выдачи заказов (ПВЗ) в управление Оператору.</li>
+          <li>Оценка возможности сотрудничества и подготовка коммерческих предложений по операционному управлению объектами ПВЗ.</li>
+          <li>Заключение и исполнение договоров на управление, сопровождение и аудит деятельности пунктов выдачи заказов.</li>
+          <li>Подбор персонала, оценка профессиональных качеств и содействие в трудоустройстве соискателей в пункты выдачи заказов, находящиеся под управлением Оператора.</li>
+        </ul>
+        <p>4.2. Пользователь, заполняя формы на Сайте, дает свое согласие на получение информационных и рекламных сообщений (рассылок) от Оператора посредством СМС-сообщений, мессенджеров (Telegram, MAX и др.) и электронной почты.</p>
+        <p>4.3. Оператор имеет право направлять Пользователю уведомления об изменении условий управления, новых сервисах для владельцев ПВЗ, а также аналитические отчеты и новости рынка маркетплейсов (Ozon, Wildberries, Яндекс Маркет), влияющие на доходность объектов. Пользователь всегда может отказаться от получения информационных сообщений, написав Оператору по электронной почте <a href="mailto:artur.sidorov.2024@bk.ru">artur.sidorov.2024@bk.ru</a> и сообщив о намерении отказаться от уведомлений.</p>
+        <p>4.4. Обезличенные данные Пользователей, собираемые с помощью сервисов интернет-статистики (Яндекс.Метрика, Google Analytics и др.), служат для сбора информации о действиях Пользователей на сайте и анализа его эффективности, что позволяет Оператору улучшать качество сайта, его содержание и презентацию услуг по управлению ПВЗ.</p>
+
+        <h3>5. Правовые основания обработки персональных данных</h3>
+        <p>5.1. Оператор обрабатывает персональные данные Пользователя в случае их заполнения через специальные формы, расположенные на сайте. Заполняя соответствующие формы и/или отправляя свои персональные данные Оператору, Пользователь выражает своё согласие с данной Политикой.</p>
+        <p>5.2. Согласие Пользователя на обработку персональных данных является конкретным, информированным и сознательным. Факт нажатия Пользователем кнопки «Отправить», «Оставить заявку» или аналогичной на Сайте является акцептом настоящей Политики и подтверждением согласия на обработку указанных данных.</p>
+        <p>5.3. Оператор обрабатывает обезличенные данные о Пользователе в случае, если это разрешено в настройках браузера Пользователя (включено сохранение файлов cookie и использование технологии JavaScript).</p>
+
+        <h3>6. Порядок сбора, хранения, передачи и других видов обработки персональных данных</h3>
+        <p>6.1. Безопасность персональных данных, которые обрабатываются Оператором, обеспечивается путем реализации правовых, организационных и технических мер, необходимых для выполнения в полном объёме требований действующего законодательства в области защиты персональных данных.</p>
+        <p>6.2. Обработка персональных данных включает в себя следующие действия: сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление, доступ), обезличивание, блокирование, удаление, уничтожение персональных данных.</p>
+        <p>6.3. Оператор обеспечивает сохранность персональных данных и принимает все возможные меры, исключающие доступ к персональным данным неуполномоченных лиц.</p>
+        <p>6.4. Персональные данные Пользователя никогда, ни при каких условиях не будут переданы третьим лицам, за исключением случаев, связанных с исполнением действующего законодательства, а также случаев передачи данных партнерам-маркетплейсам (Ozon, Wildberries, Яндекс Маркет) и их аффилированным структурам. Данная передача осуществляется исключительно в целях реализации бизнес-процессов по управлению ПВЗ, обеспечения бесперебойной работоспособности пунктов выдачи и регистрации Пользователей в информационных системах маркетплейсов.</p>
+        <p>6.5. В случае выявления неточностей в персональных данных, Пользователь может актуализировать их самостоятельно, написав Оператору по электронной почте <a href="mailto:artur.sidorov.2024@bk.ru">artur.sidorov.2024@bk.ru</a> и заявив о необходимости актуализации данных.</p>
+        <p>6.6. Срок обработки персональных данных является неограниченным. Пользователь может в любой момент отозвать своё согласие на обработку персональных данных, написав Оператору по электронной почте <a href="mailto:artur.sidorov.2024@bk.ru">artur.sidorov.2024@bk.ru</a> и заявив о намерении отозвать согласие на обработку данных.</p>
+
+        <h3>7. Заключительные положения</h3>
+        <p>7.1. Пользователь может получить любые разъяснения по интересующим вопросам, касающимся обработки его персональных данных, написав Оператору по электронной почте <a href="mailto:artur.sidorov.2024@bk.ru">artur.sidorov.2024@bk.ru</a>.</p>
+        <p>7.2. В данном документе будут отражены любые изменения политики обработки персональных данных Оператором. Политика действует бессрочно до замены её новой версией.</p>
+        <p>7.3. Актуальная версия Политики в свободном доступе расположена в сети Интернет по адресу сайта Оператора: <a href="https://pvzpodcluch.com/" target="_blank">https://pvzpodcluch.com/</a></p>
+        <br>
+        <p><strong>Индивидуальный предприниматель Сидоров Артур Юрьевич</strong></p>
+      </div>
+    </div>
+  </div>
+<script src="script.js"></script>
+</body>
+</html>
