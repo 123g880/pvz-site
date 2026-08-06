@@ -140,8 +140,6 @@ async def submit_form(data: ApplicationForm):
 
     if data.city_area:
         text += f"🏙 <b>Город / Площадь:</b> {data.city_area}\n"
-    if data.source:
-        text += f"📌 <b>Источник:</b> {data.source}\n"
 
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
