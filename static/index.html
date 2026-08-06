@@ -357,32 +357,34 @@
     </footer>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ФОРМЫ -->
-  <div class="modal" id="modal-form">
+<div class="modal" id="modal-form">
     <div class="modal__overlay"></div>
     <div class="modal__content">
       <button class="modal__close">&times;</button>
       <h3 class="modal__title" id="modal-title">Оставить заявку</h3>
       <p class="modal__subtitle">Заполните форму и наш менеджер свяжется с вами в течение 15 минут</p>
       <form class="lead-form" id="lead-form">
-        <div class="form-group"><input type="text" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name"></div>
         <div class="form-group">
-  <input 
-    type="tel" 
-    id="phone" 
-    name="phone" 
-    class="form-input" 
-    placeholder="Телефон (пример 79991234567)" 
-    inputmode="numeric"
-    maxlength="11"
-    required 
-    autocomplete="tel"
-  >
-  <small id="phone-error" class="phone-error">
-    Некорректно введён номер (необходимо 10–11 цифр)
-  </small>
-</div>
-        <div class="form-group"><input type="text" name="city_area" class="form-input" placeholder="Город и площадь помещения" autocomplete="off"></div>
+          <input type="text" name="name" class="form-input" placeholder="Ваше имя" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <input 
+            type="tel" 
+            id="phone" 
+            name="phone" 
+            class="form-input" 
+            placeholder="+7 (___) ___-__-__" 
+            maxlength="18"
+            required 
+            autocomplete="tel"
+          >
+          <small id="phone-error" class="phone-error" style="display: none; color: #ff4d4d; margin-top: 5px;">
+            Введите номер полностью
+          </small>
+        </div>
+        <div class="form-group">
+          <input type="text" name="city_area" class="form-input" placeholder="Город и площадь помещения" autocomplete="off">
+        </div>
         <button type="submit" class="btn btn-full" id="lead-submit">Отправить заявку</button>
         <p class="form-disclaimer">Нажимая кнопку, вы соглашаетесь с <a class="privacy-trigger">Политикой конфиденциальности</a></p>
       </form>

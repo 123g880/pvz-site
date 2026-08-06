@@ -44,174 +44,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalTriggers = document.querySelectorAll('.modal-trigger');
   const privacyTriggers = document.querySelectorAll('.privacy-trigger');
   const leadForm = document.getElementById('lead-form');
-
-  const openModalForm = (title = 'Оставить заявку') => {
-    if (modalTitle) modalTitle.textContent = title;
-    closePrivacyModal();
-    if (modalForm) {
-      modalForm.classList.add('active');
-      document.body.classList.add('modal-open');
-    }
-  };
-
-  const closeModalForm = () => {
-    if (modalForm) {
-      modalForm.classList.remove('active');
-      document.body.classList.remove('modal-open');
-    }
-  };
-
-  const openPrivacyModal = () => {
-    closeModalForm();
-    if (modalPrivacy) {
-      modalPrivacy.classList.add('active');
-      document.body.classList.add('modal-open');
-    }
-  };
-
-  const closePrivacyModal = () => {
-    if (modalPrivacy) {
-      modalPrivacy.classList.remove('active');
-      document.body.classList.remove('modal-open');
-    }
-  };
-
-  modalTriggers.forEach(trigger => {
-    trigger.addEventListener('click', () => {
-      const title = trigger.getAttribute('data-title') || 'Оставить заявку';
-      openModalForm(title);
-    });
-  });
-
-  privacyTriggers.forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
-      e.preventDefault();
-      openPrivacyModal();
-    });
-  });
-
-  if (modalForm) {
-    modalForm.querySelector('.modal__close').addEventListener('click', closeModalForm);
-    modalForm.querySelector('.modal__overlay').addEventListener('click', closeModalForm);
-  }
-
-  if (modalPrivacy) {
-    modalPrivacy.querySelector('.modal__close').addEventListener('click', closePrivacyModal);
-    modalPrivacy.querySelector('.modal__overlay').addEventListener('click', closePrivacyModal);
-    const backBtn = modalPrivacy.querySelector('.privacy-back-btn');
-    if (backBtn) backBtn.addEventListener('click', closePrivacyModal);
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeModalForm();
-      closePrivacyModal();
-    }
-  });
-
-  if (leadForm) {
-    const submitBtn = document.getElementById('lead-submit');
-
-    leadForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-	// Проверка длины номера перед отправкой
-      const rawPhone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
-      if (rawPhone.length < 10 || rawPhone.length > 11) {
-        if (phoneError) {
-          phoneError.textContent = 'Некорректно введён номер (необходимо 10–11 цифр)';
-          phoneError.style.display = 'block';
-        }
-        if (phoneInput) {
-          phoneInput.classList.add('input-invalid');
-          phoneInput.focus();
-        }
-        return; // Отменяем отправку формы
-      }
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправка...';
-      }
-
-      const formData = new FormData(leadForm);
-      const payload = {
-        name: String(formData.get('name') || '').trim(),
-        phone: String(formData.get('phone') || '').trim(),
-        city_area: String(formData.get('city_area') || '').trim() || null,
-        source: modalTitle?.textContent || 'Оставить заявку',
-      };
-
-      try {
-        const response = await fetch('/api/lead', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-
-        if (!response.ok) {
-          throw new Error('Request failed');
-        }
-
-        alert('Спасибо! Ваша заявка успешно отправлена.');
-        leadForm.reset();
-        closeModalForm();
-      } catch {
-        alert('Не удалось отправить заявку. Попробуйте позже или позвоните нам.');
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Отправить заявку';
-        }
-      }
-    });
-  }
-});
-
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Мобильное меню (Бургер)
-  const burger = document.querySelector('.header__burger');
-  const nav = document.querySelector('.header__nav');
-
-  if (burger && nav) {
-    burger.addEventListener('click', () => {
-      nav.classList.toggle('active');
-      document.body.classList.toggle('menu-open');
-    });
-  }
-
-  // 2. Плавный скролл по якорным ссылкам
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const targetId = this.getAttribute('href');
-
-      if (targetId === '#') return;
-
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        if (nav && nav.classList.contains('active')) {
-          nav.classList.remove('active');
-          document.body.classList.remove('menu-open');
-        }
-
-        const headerOffset = 70;
-        const elementPosition = targetElement.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-
-  // 3. Управление модальными окнами (Заявка / Политика)
-  const modalForm = document.getElementById('modal-form');
-  const modalPrivacy = document.getElementById('modal-privacy');
-  const modalTitle = document.getElementById('modal-title');
-  const modalTriggers = document.querySelectorAll('.modal-trigger');
-  const privacyTriggers = document.querySelectorAll('.privacy-trigger');
-  const leadForm = document.getElementById('lead-form');
   const phoneInput = document.getElementById('phone');
   const phoneError = document.getElementById('phone-error');
 
@@ -229,7 +61,6 @@ document.addEventListener('DOMContentLoaded', () => {
       modalForm.classList.remove('active');
       document.body.classList.remove('modal-open');
     }
-    // Сброс ошибок при закрытии
     if (phoneError) phoneError.style.display = 'none';
     if (phoneInput) phoneInput.classList.remove('input-invalid');
   };
@@ -264,14 +95,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (modalForm) {
-    modalForm.querySelector('.modal__close').addEventListener('click', closeModalForm);
-    modalForm.querySelector('.modal__overlay').addEventListener('click', closeModalForm);
+    const closeBtn = modalForm.querySelector('.modal__close');
+    const overlay = modalForm.querySelector('.modal__overlay');
+    if (closeBtn) closeBtn.addEventListener('click', closeModalForm);
+    if (overlay) overlay.addEventListener('click', closeModalForm);
   }
 
   if (modalPrivacy) {
-    modalPrivacy.querySelector('.modal__close').addEventListener('click', closePrivacyModal);
-    modalPrivacy.querySelector('.modal__overlay').addEventListener('click', closePrivacyModal);
+    const closeBtn = modalPrivacy.querySelector('.modal__close');
+    const overlay = modalPrivacy.querySelector('.modal__overlay');
     const backBtn = modalPrivacy.querySelector('.privacy-back-btn');
+    if (closeBtn) closeBtn.addEventListener('click', closePrivacyModal);
+    if (overlay) overlay.addEventListener('click', closePrivacyModal);
     if (backBtn) backBtn.addEventListener('click', closePrivacyModal);
   }
 
@@ -279,48 +114,122 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'Escape') {
       closeModalForm();
       closePrivacyModal();
+      closeSuccessModal();
     }
   });
 
-  // 4. Валидация ввода телефона (только цифры и проверка длины)
+  // 4. МАСКА ВВОДА НОМЕРА ТЕЛЕФОНА (+7 (XXX) XXX-XX-XX)
   if (phoneInput) {
+    phoneInput.placeholder = '+7 (___) ___-__-__';
+
     phoneInput.addEventListener('input', (e) => {
-      // Удаляем любые нецифровые символы (буквы, символы, пробелы)
-      e.target.value = e.target.value.replace(/\D/g, '');
+      let input = e.target;
+      let numbersValue = input.value.replace(/\D/g, '');
+      let formattedValue = '';
 
-      const digits = e.target.value;
+      if (!numbersValue) {
+        input.value = '';
+        return;
+      }
 
-      // Если пользователь начал вводить, но цифр меньше 10 — показываем подсказку
-      if (digits.length > 0 && digits.length < 10) {
-        phoneError.textContent = 'Некорректно введён номер (слишком короткий, нужно 10–11 цифр)';
-        phoneError.style.display = 'block';
+      if (['7', '8', '9'].indexOf(numbersValue[0]) > -1) {
+        if (numbersValue[0] === '9') numbersValue = '7' + numbersValue;
+        let firstSymbols = numbersValue[0] === '8' ? '8' : '+7';
+        formattedValue = firstSymbols + ' ';
+
+        if (numbersValue.length > 1) {
+          formattedValue += '(' + numbersValue.substring(1, 4);
+        }
+        if (numbersValue.length >= 5) {
+          formattedValue += ') ' + numbersValue.substring(4, 7);
+        }
+        if (numbersValue.length >= 8) {
+          formattedValue += '-' + numbersValue.substring(7, 9);
+        }
+        if (numbersValue.length >= 10) {
+          formattedValue += '-' + numbersValue.substring(9, 11);
+        }
+      } else {
+        formattedValue = '+' + numbersValue.substring(0, 16);
+      }
+
+      input.value = formattedValue;
+
+      // Проверка длины при вводе
+      if (numbersValue.length > 0 && numbersValue.length < 11) {
+        if (phoneError) {
+          phoneError.textContent = 'Введите номер полностью';
+          phoneError.style.display = 'block';
+        }
         phoneInput.classList.add('input-invalid');
       } else {
-        phoneError.style.display = 'none';
+        if (phoneError) phoneError.style.display = 'none';
         phoneInput.classList.remove('input-invalid');
+      }
+    });
+
+    phoneInput.addEventListener('keydown', (e) => {
+      if (e.keyCode === 8 && e.target.value.replace(/\D/g, '').length === 1) {
+        e.target.value = '';
       }
     });
   }
 
-  // 5. Отправка формы с финальной валидацией
+  // 5. ФУНКЦИЯ КРАСИВОГО МОДАЛЬНОГО ОКНА ОБ УСПЕШНОЙ ОТПРАВКЕ
+  function showSuccessModal() {
+    let modal = document.getElementById('successModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'successModal';
+      modal.className = 'success-modal';
+      modal.innerHTML = `
+        <div class="success-modal__content">
+          <div class="success-modal__icon">✓</div>
+          <h3 class="success-modal__title">Заявка отправлена!</h3>
+          <p class="success-modal__text">Ожидайте звонка, скоро свяжемся с вами! 😊</p>
+          <button type="button" class="btn success-modal__btn" id="closeSuccessModal">Отлично</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      modal.querySelector('#closeSuccessModal').addEventListener('click', closeSuccessModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeSuccessModal();
+      });
+    }
+
+    modal.classList.add('is-active');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeSuccessModal() {
+    const modal = document.getElementById('successModal');
+    if (modal) {
+      modal.classList.remove('is-active');
+      document.body.classList.remove('modal-open');
+    }
+  }
+
+  // 6. ОТПРАВКА ФОРМЫ (ОБРАБОТКА И ОТПРАВКА НА СЕРВЕР)
   if (leadForm) {
     const submitBtn = document.getElementById('lead-submit');
 
     leadForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // Проверка телефона перед отправкой
       const rawPhone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
-      if (rawPhone.length < 10 || rawPhone.length > 11) {
+
+      // Валидация перед отправкой
+      if (rawPhone.length < 11) {
         if (phoneError) {
-          phoneError.textContent = 'Некорректно введён номер (необходимо 10–11 цифр)';
+          phoneError.textContent = 'Введите корректный номер (11 цифр)';
           phoneError.style.display = 'block';
         }
         if (phoneInput) {
           phoneInput.classList.add('input-invalid');
           phoneInput.focus();
         }
-        return; // Прерываем отправку формы
+        return;
       }
 
       if (submitBtn) {
@@ -347,9 +256,9 @@ document.addEventListener('DOMContentLoaded', () => {
           throw new Error('Request failed');
         }
 
-        alert('Спасибо! Ваша заявка успешно отправлена.');
         leadForm.reset();
         closeModalForm();
+        showSuccessModal(); // Показываем стильное окно успеха вместо alert
       } catch {
         alert('Не удалось отправить заявку. Попробуйте позже или позвоните нам.');
       } finally {
