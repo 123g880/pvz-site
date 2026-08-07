@@ -258,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         leadForm.reset();
         closeModalForm();
-        showSuccessModal(); // Показываем стильное окно успеха вместо alert
+        showSuccessModal();
       } catch {
         alert('Не удалось отправить заявку. Попробуйте позже или позвоните нам.');
       } finally {
