@@ -11,14 +11,12 @@
 </head>
 <body>
 
-  <!-- ГЛОБАЛЬНЫЙ ЗАМЫЛЕННЫЙ ФОН НА ВСЮ СТРАНИЦУ -->
   <div class="page-bg-decor" aria-hidden="true">
     <div class="bg-blob bg-blob--1"></div>
     <div class="bg-blob bg-blob--2"></div>
     <div class="bg-blob bg-blob--3"></div>
     <div class="bg-blob bg-blob--4"></div>
 
-    <!-- 30 ЗАМЫЛЕННЫХ ИКОНОК ПО ВСЕЙ ВЫСОТЕ СТРАНИЦЫ -->
     <svg class="bg-icon bg-icon--1" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
     <svg class="bg-icon bg-icon--2" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-3M9 9h2M9 13h2M9 17h2"/></svg>
     <svg class="bg-icon bg-icon--3" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
@@ -52,7 +50,6 @@
   </div>
 
   <div class="site-shell">
-    <!-- ШАПКА -->
     <header class="header">
       <div class="container header__container">
         <a href="#" class="header__logo">
@@ -78,13 +75,12 @@
     </header>
 
     <main>
-      <!-- 1. HERO -->
       <section class="hero" id="hero">
         <div class="container hero__container">
           <div class="hero__content">
             <h1>ПВЗ под ключ — открываем ваш пункт выдачи заказов</h1>
             <p class="hero__description">
-              Строим и запускаем пункты выдачи <span class="highlight-text">Wildberries</span>, <span class="highlight-text">OZON</span>, <span class="highlight-text">Yandex Market</span> и <span class="highlight-text">Avito</span> с нуля. Полный цикл: от пустого помещения до первого клиента. Работаем по всей России.
+              Строим и запускаем пункты выдачи <span class="highlight-text">Wildberries</span>, <span class="highlight-text">OZON</span>, <span class="highlight-text">Yandex Market</span> и <span class="highlight-text">Avito</span> с нуля. Полный цикл: от пустого помещения до первого клиента. Работаем по Москве и пригороду.
             </p>
             <div class="hero__buttons">
               <button class="btn modal-trigger" data-title="Рассчитать стоимость">Рассчитать стоимость</button>
@@ -99,8 +95,15 @@
         </div>
       </section>
 
-      <!-- 2. О НАС -->
       <section class="about" id="about">
+        <div class="mascot-wrapper" id="mascot-about-manager" data-block="about" data-role="manager">
+          <img src="img/Менеджер_поза(выглядывает).png" alt="Менеджер" class="mascot-img">
+        </div>
+
+        <div class="mascot-wrapper" id="mascot-about-worker" data-block="about" data-role="worker">
+          <img src="img/Рабочий_поза(облокачивается).png" alt="Рабочий" class="mascot-img">
+        </div>
+
         <div class="container">
           <div class="badge">О НАС</div>
           <h2>Три этапа — один результат</h2>
@@ -136,7 +139,6 @@
         </div>
       </section>
 
-      <!-- 3. УСЛУГИ -->
       <section class="services" id="services">
         <div class="container">
           <div class="badge">УСЛУГИ</div>
@@ -171,8 +173,15 @@
         </div>
       </section>
 
-      <!-- 4. ТАРИФЫ -->
       <section class="pricing" id="pricing">
+        <div class="mascot-wrapper" id="mascot-pricing-manager" data-block="pricing" data-role="manager">
+          <img src="img/Менеджер_поза(облокачивается).png" alt="Менеджер" class="mascot-img">
+        </div>
+
+        <div class="mascot-wrapper" id="mascot-pricing-worker" data-block="pricing" data-role="worker">
+          <img src="img/Рабочий_поза(сидит).png" alt="Рабочий" class="mascot-img">
+        </div>
+
         <div class="container">
           <div class="badge">ТАРИФЫ</div>
           <h2>Линейка «Субсидия»</h2>
@@ -247,7 +256,6 @@
         </div>
       </section>
 
-      <!-- 5. КЕЙСЫ И ФОТО -->
       <section class="cases-outer" id="cases">
         <div class="container">
           <div class="cases-wrapper">
@@ -259,7 +267,6 @@
               <div class="case-card">
                 <div class="case-card__header">
                   <h3>OZON</h3>
-                  <span class="brand-tag">OZON</span>
                 </div>
                 <p>Капитальный ремонт 45 м², брендирование, стеллажи, камеры, вывеска. Срок: 18 дней.</p>
               </div>
@@ -267,7 +274,6 @@
               <div class="case-card">
                 <div class="case-card__header">
                   <h3>Wildberries</h3>
-                  <span class="brand-tag">WILDBERRIES</span>
                 </div>
                 <p>Косметический ремонт 30 м², сборка мебели, установка фирменного стиля. Срок: 10 дней.</p>
               </div>
@@ -275,7 +281,6 @@
               <div class="case-card">
                 <div class="case-card__header">
                   <h3>Yandex Market</h3>
-                  <span class="brand-tag">YANDEX MARKET</span>
                 </div>
                 <p>Полный цикл «Бетон Премиум»: стяжка, стены, электрика, брендинг. Срок: 25 дней.</p>
               </div>
@@ -283,7 +288,6 @@
               <div class="case-card">
                 <div class="case-card__header">
                   <h3>Avito</h3>
-                  <span class="brand-tag">AVITO</span>
                 </div>
                 <p>Ремонт и оснащение 60 м², установка видеонаблюдения, электронного замка. Срок: 20 дней.</p>
               </div>
@@ -305,7 +309,6 @@
         </div>
       </section>
 
-      <!-- 6. КОНТАКТЫ -->
       <section class="contacts" id="contacts">
         <div class="container">
           <div class="badge">КОНТАКТЫ</div>
@@ -335,8 +338,15 @@
       </section>
     </main>
 
-    <!-- ПОДВАЛ -->
     <footer class="footer">
+      <div class="mascot-wrapper" id="mascot-footer-manager" data-block="footer" data-role="manager">
+        <img src="img/Менеджер_поза(сидит).png" alt="Менеджер" class="mascot-img">
+      </div>
+
+      <div class="mascot-wrapper" id="mascot-footer-worker" data-block="footer" data-role="worker">
+        <img src="img/Рабочий_поза(стоит).png" alt="Рабочий" class="mascot-img">
+      </div>
+
       <div class="container footer__container">
         <div>© 2026 ПВЗ под ключ. Все права защищены.</div>
         <div class="footer__links">
@@ -346,7 +356,7 @@
     </footer>
   </div>
 
-<div class="modal" id="modal-form">
+  <div class="modal" id="modal-form">
     <div class="modal__overlay"></div>
     <div class="modal__content">
       <button class="modal__close">&times;</button>
@@ -367,7 +377,7 @@
             required 
             autocomplete="tel"
           >
-          <small id="phone-error" class="phone-error" style="display: none; color: #ff4d4d; margin-top: 5px;">
+          <small id="phone-error" class="phone-error" style="display: none;">
             Введите номер полностью
           </small>
         </div>
@@ -380,7 +390,6 @@
     </div>
   </div>
 
-  <!-- МОДАЛЬНОЕ ОКНО ПОЛИТИКИ КОНФИДЕНЦИАЛЬНОСТИ -->
   <div class="modal" id="modal-privacy">
     <div class="modal__overlay"></div>
     <div class="modal__content modal__content--privacy">
@@ -453,6 +462,7 @@
       </div>
     </div>
   </div>
-<script src="script.js"></script>
+
+  <script src="script.js?v=2"></script>
 </body>
 </html>

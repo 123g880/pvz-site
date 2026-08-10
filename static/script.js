@@ -1,5 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Мобильное меню (Бургер)
+  // ==========================================================================
+  // 1. МОБИЛЬНОЕ МЕНЮ (БУРГЕР)
+  // ==========================================================================
   const burger = document.querySelector('.header__burger');
   const nav = document.querySelector('.header__nav');
 
@@ -10,7 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Плавный скролл по якорным ссылкам
+  // ==========================================================================
+  // 2. ПЛАВНЫЙ СКРОЛЛ ПО ЯКОРНЫМ ССЫЛКАМ
+  // ==========================================================================
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
@@ -37,7 +41,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Управление модальными окнами (Заявка / Политика)
+  // ==========================================================================
+  // 3. УПРАВЛЕНИЕ МОДАЛЬНЫМИ ОКНАМИ (ЗАЯВКА / ПОЛИТИКА / УСПЕХ)
+  // ==========================================================================
   const modalForm = document.getElementById('modal-form');
   const modalPrivacy = document.getElementById('modal-privacy');
   const modalTitle = document.getElementById('modal-title');
@@ -118,7 +124,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // ==========================================================================
   // 4. МАСКА ВВОДА НОМЕРА ТЕЛЕФОНА (+7 (XXX) XXX-XX-XX)
+  // ==========================================================================
   if (phoneInput) {
     phoneInput.placeholder = '+7 (___) ___-__-__';
 
@@ -155,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       input.value = formattedValue;
 
-      // Проверка длины при вводе
       if (numbersValue.length > 0 && numbersValue.length < 11) {
         if (phoneError) {
           phoneError.textContent = 'Введите номер полностью';
@@ -175,7 +182,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. ФУНКЦИЯ КРАСИВОГО МОДАЛЬНОГО ОКНА ОБ УСПЕШНОЙ ОТПРАВКЕ
+  // ==========================================================================
+  // 5. ОКНО УСПЕШНОЙ ОТПРАВКИ
+  // ==========================================================================
   function showSuccessModal() {
     let modal = document.getElementById('successModal');
     if (!modal) {
@@ -210,7 +219,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // ==========================================================================
   // 6. ОТПРАВКА ФОРМЫ (ОБРАБОТКА И ОТПРАВКА НА СЕРВЕР)
+  // ==========================================================================
   if (leadForm) {
     const submitBtn = document.getElementById('lead-submit');
 
@@ -219,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const rawPhone = phoneInput ? phoneInput.value.replace(/\D/g, '') : '';
 
-      // Валидация перед отправкой
       if (rawPhone.length < 11) {
         if (phoneError) {
           phoneError.textContent = 'Введите корректный номер (11 цифр)';
@@ -269,4 +279,35 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ==========================================================================
+  // 7. ФИКСИРОВАННЫЕ МАСКОТЫ (ТВОИ КООРДИНАТЫ)
+  // ==========================================================================
+  const mascotData = {
+    "about": {
+      "manager": { "left": 1365, "top": 217, "width": 413, "height": 316 },
+      "worker": { "left": 143, "top": 216, "width": 350, "height": 287 }
+    },
+    "pricing": {
+      "manager": { "left": 1462, "top": 1735, "width": 262, "height": 698 },
+      "worker": { "left": 359, "top": 1849, "width": 202, "height": 184 }
+    },
+    "footer": {
+      "manager": { "left": 1460, "top": -110, "width": 270, "height": 196 },
+      "worker": { "left": 172, "top": -120, "width": 265, "height": 163 }
+    }
+  };
+
+  document.querySelectorAll('.mascot-wrapper').forEach(wrapper => {
+    const block = wrapper.dataset.block;
+    const role = wrapper.dataset.role;
+
+    if (mascotData[block] && mascotData[block][role]) {
+      const { left, top, width, height } = mascotData[block][role];
+      wrapper.style.left = `${left}px`;
+      wrapper.style.top = `${top}px`;
+      wrapper.style.width = `${width}px`;
+      wrapper.style.height = `${height}px`;
+    }
+  });
 });
