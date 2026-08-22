@@ -125,65 +125,68 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 4. МАСКА ВВОДА НОМЕРА ТЕЛЕФОНА (+7 (XXX) XXX-XX-XX)
+  // 4. ФУНКЦИЯ МАСКИ ТЕЛЕФОНА (+7 (XXX) XXX-XX-XX)
   // ==========================================================================
-  if (phoneInput) {
-    phoneInput.placeholder = '+7 (___) ___-__-__';
+  function applyPhoneMask(input, errorElement) {
+    if (!input) return;
+    input.placeholder = '+7 (___) ___-__-__';
 
-    phoneInput.addEventListener('input', (e) => {
-      let input = e.target;
-      let numbersValue = input.value.replace(/\D/g, '');
+    input.addEventListener('input', (e) => {
+      let val = e.target.value.replace(/\D/g, '');
       let formattedValue = '';
 
-      if (!numbersValue) {
-        input.value = '';
+      if (!val) {
+        e.target.value = '';
         return;
       }
 
-      if (['7', '8', '9'].indexOf(numbersValue[0]) > -1) {
-        if (numbersValue[0] === '9') numbersValue = '7' + numbersValue;
-        let firstSymbols = numbersValue[0] === '8' ? '8' : '+7';
+      if (['7', '8', '9'].indexOf(val[0]) > -1) {
+        if (val[0] === '9') val = '7' + val;
+        let firstSymbols = val[0] === '8' ? '8' : '+7';
         formattedValue = firstSymbols + ' ';
 
-        if (numbersValue.length > 1) {
-          formattedValue += '(' + numbersValue.substring(1, 4);
+        if (val.length > 1) {
+          formattedValue += '(' + val.substring(1, 4);
         }
-        if (numbersValue.length >= 5) {
-          formattedValue += ') ' + numbersValue.substring(4, 7);
+        if (val.length >= 5) {
+          formattedValue += ') ' + val.substring(4, 7);
         }
-        if (numbersValue.length >= 8) {
-          formattedValue += '-' + numbersValue.substring(7, 9);
+        if (val.length >= 8) {
+          formattedValue += '-' + val.substring(7, 9);
         }
-        if (numbersValue.length >= 10) {
-          formattedValue += '-' + numbersValue.substring(9, 11);
+        if (val.length >= 10) {
+          formattedValue += '-' + val.substring(9, 11);
         }
       } else {
-        formattedValue = '+' + numbersValue.substring(0, 16);
+        formattedValue = '+' + val.substring(0, 16);
       }
 
-      input.value = formattedValue;
+      e.target.value = formattedValue;
 
-      if (numbersValue.length > 0 && numbersValue.length < 11) {
-        if (phoneError) {
-          phoneError.textContent = 'Введите номер полностью';
-          phoneError.style.display = 'block';
+      if (val.length > 0 && val.length < 11) {
+        if (errorElement) {
+          errorElement.textContent = 'Введите номер полностью';
+          errorElement.style.display = 'block';
         }
-        phoneInput.classList.add('input-invalid');
+        input.classList.add('input-invalid');
       } else {
-        if (phoneError) phoneError.style.display = 'none';
-        phoneInput.classList.remove('input-invalid');
+        if (errorElement) errorElement.style.display = 'none';
+        input.classList.remove('input-invalid');
       }
     });
 
-    phoneInput.addEventListener('keydown', (e) => {
+    input.addEventListener('keydown', (e) => {
       if (e.keyCode === 8 && e.target.value.replace(/\D/g, '').length === 1) {
         e.target.value = '';
       }
     });
   }
 
+  // Применяем маску к телефону в модальном окне
+  applyPhoneMask(phoneInput, phoneError);
+
   // ==========================================================================
-  // 5. ОКНО УСПЕШНОЙ ОТПРАВКИ
+  // 5. МОДАЛЬНОЕ ОКНО УСПЕХА
   // ==========================================================================
   function showSuccessModal() {
     let modal = document.getElementById('successModal');
@@ -220,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 6. ОТПРАВКА ФОРМЫ (ОБРАБОТКА И ОТПРАВКА НА СЕРВЕР)
+  // 6. ОТПРАВКА ОСНОВНОЙ ФОРМЫ (МОДАЛКИ)
   // ==========================================================================
   if (leadForm) {
     const submitBtn = document.getElementById('lead-submit');
@@ -281,33 +284,111 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // 7. ФИКСИРОВАННЫЕ МАСКОТЫ (ТВОИ КООРДИНАТЫ)
+  // 7. КОНФИГУРАТОР ТАРИФОВ (ТАБЫ, ПЛИТКИ И ОТПРАВКА)
   // ==========================================================================
-  const mascotData = {
-    "about": {
-      "manager": { "left": 1365, "top": 217, "width": 413, "height": 316 },
-      "worker": { "left": 143, "top": 216, "width": 350, "height": 287 }
-    },
-    "pricing": {
-      "manager": { "left": 1462, "top": 1735, "width": 262, "height": 698 },
-      "worker": { "left": 359, "top": 1849, "width": 202, "height": 184 }
-    },
-    "footer": {
-      "manager": { "left": 1460, "top": -110, "width": 270, "height": 196 },
-      "worker": { "left": 172, "top": -120, "width": 265, "height": 163 }
-    }
+  const configTabs = document.querySelectorAll('.config-tab');
+  const grids = {
+    beton: document.getElementById('grid-beton'),
+    subsidies: document.getElementById('grid-subsidies')
   };
+  const summaryLine = document.getElementById('summary-line');
+  const summaryCount = document.getElementById('summary-count');
+  const configForm = document.getElementById('configurator-form');
+  const configPhone = document.getElementById('config-phone');
+  const configPhoneError = document.getElementById('config-phone-error');
+  const configSubmit = document.getElementById('config-submit');
 
-  document.querySelectorAll('.mascot-wrapper').forEach(wrapper => {
-    const block = wrapper.dataset.block;
-    const role = wrapper.dataset.role;
+  let currentLine = 'beton';
 
-    if (mascotData[block] && mascotData[block][role]) {
-      const { left, top, width, height } = mascotData[block][role];
-      wrapper.style.left = `${left}px`;
-      wrapper.style.top = `${top}px`;
-      wrapper.style.width = `${width}px`;
-      wrapper.style.height = `${height}px`;
-    }
+  // Применяем маску к инпуту конфигуратора
+  applyPhoneMask(configPhone, configPhoneError);
+
+  // Переключение табов конфигуратора
+  configTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      configTabs.forEach(t => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+
+      currentLine = tab.dataset.line;
+      if (summaryLine) {
+        summaryLine.textContent = currentLine === 'beton' ? 'Бетон' : 'Субсидии';
+      }
+
+      Object.values(grids).forEach(g => { if (g) g.classList.remove('is-visible'); });
+      if (grids[currentLine]) {
+        grids[currentLine].classList.add('is-visible');
+      }
+      updateConfigCount();
+    });
   });
+
+  // Клик по опциональным плиткам
+  document.querySelectorAll('.tile--selectable').forEach(tile => {
+    tile.addEventListener('click', () => {
+      tile.classList.toggle('is-selected');
+      updateConfigCount();
+    });
+  });
+
+  function updateConfigCount() {
+    const activeGrid = grids[currentLine];
+    if (activeGrid && summaryCount) {
+      const selected = activeGrid.querySelectorAll('.tile.is-selected');
+      summaryCount.textContent = selected.length;
+    }
+  }
+
+  // Отправка заявки из конфигуратора
+  if (configForm) {
+    configForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const rawPhone = configPhone ? configPhone.value.replace(/\D/g, '') : '';
+      if (rawPhone.length < 11) {
+        if (configPhoneError) configPhoneError.style.display = 'block';
+        if (configPhone) {
+          configPhone.classList.add('input-invalid');
+          configPhone.focus();
+        }
+        return;
+      }
+
+      const activeGrid = grids[currentLine];
+      const selectedElements = activeGrid ? activeGrid.querySelectorAll('.tile.is-selected') : [];
+      const selectedServices = Array.from(selectedElements).map(el => el.dataset.name);
+
+      if (configSubmit) {
+        configSubmit.disabled = true;
+        configSubmit.textContent = 'Отправка...';
+      }
+
+      const payload = {
+        name: 'Заявка из конфигуратора',
+        phone: rawPhone,
+        city_area: `Тариф: ${currentLine === 'beton' ? 'Бетон' : 'Субсидии'}`,
+        source: `Конфигуратор (${currentLine})`,
+        services: selectedServices
+      };
+
+      try {
+        const response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) throw new Error('Request failed');
+
+        configForm.reset();
+        showSuccessModal();
+      } catch {
+        alert('Не удалось отправить заявку. Попробуйте позже или позвоните нам.');
+      } finally {
+        if (configSubmit) {
+          configSubmit.disabled = false;
+          configSubmit.textContent = 'Оставить заявку';
+        }
+      }
+    });
+  }
 });

@@ -40,16 +40,6 @@ body.modal-open .site-shell { filter: blur(10px); transform: scale(0.99); pointe
 section { padding: clamp(36px, 5vw, 68px) 0; position: relative; }
 
 /* ==========================================================================
-   ТРЕБОВАНИЕ К РОДИТЕЛЬСКИМ БЛОКАМ МАСКОТОВ
-   ========================================================================== */
-section#about.about,
-section#pricing.pricing,
-footer.footer {
-  position: relative !important;
-  overflow: visible !important;
-}
-
-/* ==========================================================================
    ГЛОБАЛЬНЫЙ ФОН: 30 ЗАМЫЛЕННЫХ ИКОНОК
    ========================================================================== */
 .page-bg-decor {
@@ -242,7 +232,7 @@ img { max-width: 100%; height: auto; display: block; }
 .service-card p { color: var(--text-muted); margin-bottom: 0; font-size: 0.9rem; }
 
 /* ==========================================================================
-   PRICING
+   PRICING (ТАБЛИЦЫ)
    ========================================================================== */
 .table-responsive { width: 100%; overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border-line); margin-top: 20px; box-shadow: var(--shadow-soft); background: rgba(255, 255, 255, 0.95); }
 .tariff-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; }
@@ -275,6 +265,176 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1px solid var(--border-line);
   box-shadow: var(--shadow-soft);
   margin-top: 24px;
+}
+
+/* ==========================================================================
+   КОНФИГУРАТОР ТАРИФОВ (ТАБЫ, ПЛИТКИ И ПЛАШКА)
+   ========================================================================== */
+.config-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.config-tab {
+  padding: 12px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid var(--border-line);
+  color: var(--c-dark-deep);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.config-tab.is-active {
+  background: var(--c-accent-main);
+  color: #ffffff;
+  border-color: var(--c-accent-main);
+  box-shadow: 0 8px 20px rgba(112, 47, 73, 0.28);
+}
+
+.tiles-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.tiles-grid.is-visible {
+  display: grid;
+}
+
+.tile {
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 2px solid var(--border-line);
+  border-radius: var(--radius);
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 180px;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+  user-select: none;
+}
+
+.tile--selectable {
+  cursor: pointer;
+}
+
+.tile--selectable:hover {
+  transform: translateY(-4px);
+  border-color: var(--c-accent-main);
+  box-shadow: var(--shadow-strong);
+}
+
+.tile.is-selected {
+  border-color: var(--c-accent-main);
+  background: #ffffff;
+  box-shadow: 0 10px 25px rgba(112, 47, 73, 0.14);
+}
+
+.tile--locked {
+  background: #faf7f8;
+  cursor: default;
+}
+
+.tile__badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--c-accent-main);
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.tile__check {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.tile.is-selected .tile__check {
+  background: var(--c-accent-main);
+  border-color: var(--c-accent-main);
+}
+
+.tile.is-selected .tile__check::after {
+  content: "✓";
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.tile__icon {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.tile__heading {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  color: var(--c-dark-deep);
+}
+
+.tile__desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin-bottom: 0;
+}
+
+.config-summary {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius);
+  padding: 22px 28px;
+  box-shadow: var(--shadow-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.config-summary__info {
+  display: flex;
+  gap: 20px;
+  font-size: 1rem;
+  color: var(--c-dark-deep);
+}
+
+.config-summary__info strong {
+  color: var(--c-accent-main);
+}
+
+.config-summary__form {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  max-width: 500px;
+  align-items: flex-start;
 }
 
 /* ==========================================================================
@@ -383,6 +543,19 @@ img { max-width: 100%; height: auto; display: block; }
   .tariff-table th, .tariff-table td { padding: 10px 8px; font-size: 12px; }
   .tariff-table .th-left, .tariff-table td:first-child { width: 45%; }
 
+  .config-summary {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+  }
+  .config-summary__form {
+    flex-direction: column;
+    max-width: 100%;
+  }
+  .config-summary__form .btn {
+    width: 100%;
+  }
+
   .footer__container { flex-direction: column; gap: 10px; text-align: center; }
   .modal__content { padding: 22px 18px; border-radius: 16px; }
 }
@@ -400,8 +573,11 @@ img { max-width: 100%; height: auto; display: block; }
   font-size: 0.82rem;
   font-weight: 600;
 }
-.form-input.input-invalid {
+
+.form-input.input-invalid,
+.input-invalid {
   border-color: #ff4d4d !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2) !important;
 }
 
 /* ==========================================================================
@@ -431,14 +607,14 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .success-modal__content {
-  background: var(--bg-light, #fbf8f3);
-  border: 1px solid var(--line, rgba(91, 22, 29, 0.12));
-  border-radius: var(--radius, 22px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-line);
+  border-radius: var(--radius);
   padding: 40px 30px;
   max-width: 440px;
   width: 100%;
   text-align: center;
-  box-shadow: var(--shadow-strong, 0 18px 50px rgba(91, 22, 29, 0.16));
+  box-shadow: var(--shadow-strong);
   transform: translateY(20px) scale(0.95);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -450,7 +626,7 @@ img { max-width: 100%; height: auto; display: block; }
 .success-modal__icon {
   width: 64px;
   height: 64px;
-  background: var(--primary-burgundy, #702f49);
+  background: var(--c-accent-main);
   color: #ffffff;
   border-radius: 50%;
   display: flex;
@@ -462,49 +638,19 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 .success-modal__title {
-  font-family: var(--font-display, 'Cormorant Garamond', serif);
-  font-size: 2rem;
-  color: var(--primary-burgundy, #702f49);
+  font-size: 1.8rem;
+  color: var(--c-dark-deep);
   margin-bottom: 10px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .success-modal__text {
   font-size: 1.05rem;
-  color: var(--text-dark, #2b1d1d);
+  color: var(--text-muted);
   margin-bottom: 25px;
   line-height: 1.5;
 }
 
 .success-modal__btn {
   width: 100%;
-}
-
-.input-invalid {
-  border-color: #ff4d4d !important;
-  box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2) !important;
-}
-
-/* ==========================================================================
-   СТИЛИ ДЛЯ МАСКОТОВ
-   ========================================================================== */
-.mascot-wrapper {
-  position: absolute;
-  z-index: 50;
-  display: inline-block;
-  pointer-events: none;
-  user-select: none;
-}
-
-.mascot-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-@media (max-width: 768px) {
-  .mascot-wrapper {
-    display: none !important;
-  }
 }
