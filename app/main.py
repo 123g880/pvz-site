@@ -2,7 +2,7 @@ import os
 import json
 import asyncio
 import uuid
-from typing import Optional
+from typing import Optional, List
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
@@ -60,7 +60,7 @@ async def cmd_start(message: types.Message):
     save_subscribers(subscribers)
     await message.answer("👋 Вы успешно подписались на получение новых заявок ПВЗ!")
 
-# 2. Отписка менеджера (СПОСОБ 2)
+# 2. Отписка менеджера
 @dp.message(F.text == "/stop")
 async def cmd_stop(message: types.Message):
     if message.chat.id in subscribers:
@@ -120,10 +120,11 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 class ApplicationForm(BaseModel):
-    name: str
+    name: Optional[str] = None
     phone: str
     city_area: Optional[str] = None
     source: Optional[str] = None
+    services: Optional[List[str]] = None  # Список опций из конфигуратора
 
 @app.post("/api/lead")
 async def submit_form(data: ApplicationForm):
@@ -134,12 +135,21 @@ async def submit_form(data: ApplicationForm):
 
     lead_id = str(uuid.uuid4())[:8]
 
-    text = f"📥 <b>Новая заявка ПВЗ!</b>\n\n"
-    text += f"👤 <b>Имя:</b> {data.name}\n"
-    text += f"📞 <b>Телефон:</b> {data.phone}\n"
+    # Формирование текста карточки заявки
+    text = "📥 <b>Новая заявка ПВЗ!</b>\n\n"
+    text += f"👤 <b>Имя / Источник:</b> {data.name or 'Не указано'}\n"
+    text += f"📞 <b>Телефон:</b> +{data.phone}\n"
 
     if data.city_area:
-        text += f"🏙 <b>Город / Площадь:</b> {data.city_area}\n"
+        text += f"🏙 <b>Детали / Тариф:</b> {data.city_area}\n"
+    if data.source:
+        text += f"🏷 <b>Форма:</b> {data.source}\n"
+
+    # Если в заявке есть услуги из конфигуратора — выводим их списком
+    if data.services and len(data.services) > 0:
+        text += f"\n📋 <b>Выбранные услуги ({len(data.services)} шт.):</b>\n"
+        for service in data.services:
+            text += f" • {service}\n"
 
     keyboard = InlineKeyboardMarkup(
         inline_keyboard=[
@@ -148,7 +158,6 @@ async def submit_form(data: ApplicationForm):
     )
 
     sent_messages = []
-    # Копия списка для безопасного удаления во время итерации
     for chat_id in list(current_subscribers):
         try:
             msg = await bot.send_message(
@@ -159,7 +168,6 @@ async def submit_form(data: ApplicationForm):
             )
             sent_messages.append({"chat_id": chat_id, "message_id": msg.message_id})
         except Exception as e:
-            # Авто-удаление заблокировавших бота пользователей
             print(f"Менеджер {chat_id} недоступен. Удаляем из подписок...")
             if chat_id in subscribers:
                 subscribers.remove(chat_id)
@@ -171,4 +179,5 @@ async def submit_form(data: ApplicationForm):
 
     return {"status": "success"}
 
+# Раздача фронтенда из папки static (если index.html, style.css, script.js лежат в static/)
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
