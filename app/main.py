@@ -13,7 +13,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from aiogram.enums import ParseMode
 
 # ================= CONFIG =================
-BOT_TOKEN = os.getenv("BOT_TOKEN", "8761371284:AAFEl51JNWrcXNJtDB53v2SCVCuLSwTIaKA")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 USERS_FILE = "subscribers.json"
 LEADS_FILE = "active_leads.json"
 
