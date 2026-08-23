@@ -40,6 +40,16 @@ body.modal-open .site-shell { filter: blur(10px); transform: scale(0.99); pointe
 section { padding: clamp(36px, 5vw, 68px) 0; position: relative; }
 
 /* ==========================================================================
+   ТРЕБОВАНИЕ К РОДИТЕЛЬСКИМ БЛОКАМ
+   ========================================================================== */
+section#about.about,
+section#pricing.pricing,
+footer.footer {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+/* ==========================================================================
    ГЛОБАЛЬНЫЙ ФОН: 30 ЗАМЫЛЕННЫХ ИКОНОК
    ========================================================================== */
 .page-bg-decor {
@@ -232,7 +242,7 @@ img { max-width: 100%; height: auto; display: block; }
 .service-card p { color: var(--text-muted); margin-bottom: 0; font-size: 0.9rem; }
 
 /* ==========================================================================
-   PRICING (ТАБЛИЦЫ)
+   PRICING
    ========================================================================== */
 .table-responsive { width: 100%; overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--border-line); margin-top: 20px; box-shadow: var(--shadow-soft); background: rgba(255, 255, 255, 0.95); }
 .tariff-table { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; }
@@ -244,31 +254,8 @@ img { max-width: 100%; height: auto; display: block; }
 .tariff-table td.dash { color: var(--text-muted); opacity: 0.4; }
 .tariff-table td.text-note { font-size: 12px; color: var(--text-muted); font-weight: 600; }
 
-.comparison { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; margin-top: 24px; padding: 24px; background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); border: 1px solid var(--border-line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
-.comparison__divider { width: 2px; height: 100%; background-color: var(--border-line); }
-.comparison__bubble { border: 2px solid var(--c-accent-main); border-radius: var(--radius); padding: 16px; text-align: center; font-size: 13px; margin-bottom: 18px; background-color: rgba(112, 47, 73, 0.04); }
-.comparison__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.comp-card { border: 1px solid var(--border-line); border-radius: 12px; padding: 10px 6px; text-align: center; background-color: #ffffff; }
-.comp-card__num { width: 22px; height: 22px; background: var(--c-accent-main); color: #ffffff; border-radius: 50%; margin: 0 auto 6px; font-size: 11px; line-height: 22px; font-weight: 800; }
-.comp-card__title { font-weight: 800; font-size: 12px; }
-.comp-card__sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
-
-.callout-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
-  padding: 24px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-line);
-  box-shadow: var(--shadow-soft);
-  margin-top: 24px;
-}
-
 /* ==========================================================================
-   КОНФИГУРАТОР ТАРИФОВ (ТАБЫ, ПЛИТКИ И ПЛАШКА)
+   КОНФИГУРАТОР ТАРИФОВ
    ========================================================================== */
 .config-tabs {
   display: flex;
@@ -438,6 +425,32 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* ==========================================================================
+   СРАВНЕНИЕ
+   ========================================================================== */
+.comparison { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; margin-top: 24px; padding: 24px; background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); border: 1px solid var(--border-line); border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.comparison__divider { width: 2px; height: 100%; background-color: var(--border-line); }
+.comparison__bubble { border: 2px solid var(--c-accent-main); border-radius: var(--radius); padding: 16px; text-align: center; font-size: 13px; margin-bottom: 18px; background-color: rgba(112, 47, 73, 0.04); }
+.comparison__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.comp-card { border: 1px solid var(--border-line); border-radius: 12px; padding: 10px 6px; text-align: center; background-color: #ffffff; }
+.comp-card__num { width: 22px; height: 22px; background: var(--c-accent-main); color: #ffffff; border-radius: 50%; margin: 0 auto 6px; font-size: 11px; line-height: 22px; font-weight: 800; }
+.comp-card__title { font-weight: 800; font-size: 12px; }
+.comp-card__sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+.callout-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-line);
+  box-shadow: var(--shadow-soft);
+  margin-top: 24px;
+}
+
+/* ==========================================================================
    КЕЙСЫ
    ========================================================================== */
 .cases-outer { background-color: transparent; }
@@ -450,7 +463,34 @@ img { max-width: 100%; height: auto; display: block; }
 .brand-tag { font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.5px; background: rgba(112, 47, 73, 0.12); color: var(--c-accent-main); }
 .case-card p { color: var(--text-muted); margin-bottom: 0; font-weight: 500; font-size: 0.9rem; }
 
+#case-yandex {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 33.33%;
+  width: 100%;
+}
+
 .gallery__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 28px; }
+
+@media (max-width: 768px) {
+  .cases__grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px;
+  }
+
+  #case-yandex {
+    max-width: 100% !important;
+    grid-column: auto !important;
+  }
+
+  .case-card {
+    padding: 16px;
+  }
+
+  .gallery__grid {
+    grid-template-columns: 1fr !important;
+  }
+}
 
 /* ==========================================================================
    КОНТАКТЫ
