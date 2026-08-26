@@ -694,3 +694,201 @@ img { max-width: 100%; height: auto; display: block; }
 .success-modal__btn {
   width: 100%;
 }
+
+/* ==========================================================================
+   ГАЛЕРЕЯ-СЛАЙДЕР (ДО/ПОСЛЕ)
+   ========================================================================== */
+.gallery-slider {
+  position: relative;
+  overflow: hidden;
+  margin-top: 28px;
+  border-radius: var(--radius);
+  background: #ffffff;
+  padding: 20px 20px 16px;
+  border: 1px solid var(--border-line);
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-slider__track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.gallery-slide {
+  flex: 0 0 100%;
+  padding: 0 8px;
+}
+
+.gallery-slide__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.gallery-slide__col {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f3f4;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-line);
+}
+
+.gallery-slide__label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--c-accent-main);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+.gallery-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-slide__address {
+  text-align: center;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--c-dark-deep);
+  padding: 8px 12px;
+  background: rgba(112, 47, 73, 0.06);
+  border-radius: 8px;
+  border: 1px solid var(--border-line);
+}
+
+/* Стрелки */
+.gallery-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 2px solid var(--border-line);
+  color: var(--c-dark-deep);
+  font-size: 28px;
+  font-weight: 300;
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-soft);
+  line-height: 1;
+  user-select: none;
+}
+
+.gallery-slider__arrow:hover {
+  background: #ffffff;
+  border-color: var(--c-accent-main);
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.gallery-slider__arrow--prev {
+  left: 12px;
+}
+
+.gallery-slider__arrow--next {
+  right: 12px;
+}
+
+/* Точки (индикаторы) */
+.gallery-slider__dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.gallery-slider__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-line);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0;
+}
+
+.gallery-slider__dot.is-active {
+  background: var(--c-accent-main);
+  width: 28px;
+  border-radius: 6px;
+}
+
+.gallery-slider__dot:hover {
+  background: var(--c-accent-soft);
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+  .gallery-slider {
+    padding: 12px 12px 12px;
+  }
+
+  .gallery-slide__row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .gallery-slide__col {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-slider__arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+  }
+
+  .gallery-slider__arrow--prev {
+    left: 4px;
+  }
+
+  .gallery-slider__arrow--next {
+    right: 4px;
+  }
+
+  .gallery-slide__address {
+    font-size: 0.85rem;
+    padding: 6px 10px;
+  }
+}
+
+/* ==========================================================================
+   ССЫЛКИ В КОНТАКТАХ
+   ========================================================================== */
+.contact-link {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.contact-link:hover {
+  color: var(--c-accent-soft);
+  text-decoration: none;
+}

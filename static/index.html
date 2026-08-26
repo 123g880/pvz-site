@@ -466,22 +466,68 @@
             </div>
           </div>
 
-      <!-- НИЖНИЙ БЛОК С ФОТО -->
-      <div class="badge mt-large">КЕЙСЫ</div>
-      <h2>Фото готовых объектов</h2>
-      <p class="section-lead">Реальные проекты — от пустого помещения до работающего пункта выдачи.</p>
+<!-- НИЖНИЙ БЛОК С ФОТО (СЛАЙДЕР ДО/ПОСЛЕ) -->
+<div class="badge mt-large">КЕЙСЫ</div>
+<h2>Фото готовых объектов</h2>
+<p class="section-lead">Реальные проекты — от пустого помещения до работающего пункта выдачи.</p>
 
-      <div class="gallery__grid">
-        <div class="gallery__item">
-          <img src="img/pvz-1.jpg" alt="ПВЗ Фото 1">
+<div class="gallery-slider" id="gallerySlider">
+  <div class="gallery-slider__track" id="sliderTrack">
+    
+    <!-- Слайд 1 -->
+    <div class="gallery-slide" data-address="г. Москва, ул. Примерная, д. 1">
+      <div class="gallery-slide__row">
+        <div class="gallery-slide__col">
+          <div class="gallery-slide__label">До</div>
+          <img src="" alt="До ремонта" class="gallery-slide__img" data-src="до_1">
         </div>
-        <div class="gallery__item">
-          <img src="img/pvz-2.jpg" alt="ПВЗ Фото 2">
+        <div class="gallery-slide__col">
+          <div class="gallery-slide__label">После</div>
+          <img src="" alt="После ремонта" class="gallery-slide__img" data-src="после_1">
         </div>
       </div>
+      <div class="gallery-slide__address">📍 г. Москва, ул. Летниковская, д. 11к1</div>
     </div>
+
+    <!-- Слайд 2 -->
+    <div class="gallery-slide" data-address="г. Москва, ул. Тестовая, д. 5">
+      <div class="gallery-slide__row">
+        <div class="gallery-slide__col">
+          <div class="gallery-slide__label">До</div>
+          <img src="" alt="До ремонта" class="gallery-slide__img" data-src="до_2">
+        </div>
+        <div class="gallery-slide__col">
+          <div class="gallery-slide__label">После</div>
+          <img src="" alt="После ремонта" class="gallery-slide__img" data-src="после_2">
+        </div>
+      </div>
+      <div class="gallery-slide__address">📍 г. Москва, ул. Виктора Маслова, д. 2</div>
+    </div>
+
+    <!-- Слайд 3 -->
+    <div class="gallery-slide" data-address="г. Москва, ул. Новая, д. 10">
+      <div class="gallery-slide__row">
+        <div class="gallery-slide__col">
+          <div class="gallery-slide__label">До</div>
+          <img src="" alt="До ремонта" class="gallery-slide__img" data-src="до_3">
+        </div>
+        <div class="gallery-slide__col">
+          <div class="gallery-slide__label">После</div>
+          <img src="" alt="После ремонта" class="gallery-slide__img" data-src="после_3">
+        </div>
+      </div>
+      <div class="gallery-slide__address">📍 г. Москва, ул. Академика Королева, д. 21</div>
+    </div>
+
   </div>
-</section>
+
+  <!-- Стрелки -->
+  <button class="gallery-slider__arrow gallery-slider__arrow--prev" id="sliderPrev">‹</button>
+  <button class="gallery-slider__arrow gallery-slider__arrow--next" id="sliderNext">›</button>
+
+  <!-- Точки -->
+  <div class="gallery-slider__dots" id="sliderDots"></div>
+</div>
 
       <section class="contacts" id="contacts">
         <div class="container">
@@ -494,7 +540,14 @@
               <ul class="contact-card__list">
                 <li class="contact-card__item"><span class="icon">📞</span><div><strong>Телефон:</strong> +7 (901) 710-98-81</div></li>
                 <li class="contact-card__item"><span class="icon">✉️</span><div><strong>Email:</strong> pvzpodkluch@gmail.com</div></li>
-                <li class="contact-card__item"><span class="icon">💬</span><div><strong>Мессенджеры:</strong> WhatsApp, Telegram</div></li>
+                <li class="contact-card__item">
+  		<span class="icon">💬</span>
+  		<div>
+    		<strong>Мессенджеры:</strong>
+    		<a href="#" class="contact-link" id="whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp</a>,
+    		<a href="#" class="contact-link" id="telegram-link" target="_blank" rel="noopener noreferrer">Telegram</a>
+  		</div>
+		</li>
                 <li class="contact-card__item"><span class="icon">🕒</span><div><strong>Работаем</strong> Пн–Пт с 9:00 до 19:00</div></li>
               </ul>
             </div>

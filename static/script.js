@@ -391,4 +391,101 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ==========================================================================
+  // 8. ГАЛЕРЕЯ-СЛАЙДЕР (ДО/ПОСЛЕ)
+  // ==========================================================================
+  const sliderTrack = document.getElementById('sliderTrack');
+  const sliderPrev = document.getElementById('sliderPrev');
+  const sliderNext = document.getElementById('sliderNext');
+  const sliderDots = document.getElementById('sliderDots');
+  const slides = document.querySelectorAll('.gallery-slide');
+  let currentSlide = 0;
+  const totalSlides = slides.length;
+
+  const galleryImages = {
+    'до_1': 'img/до_1.jpg',
+    'после_1': 'img/после_1.jpg',
+    'до_2': 'img/до_2.jpg',
+    'после_2': 'img/после_2.jpg',
+    'до_3': 'img/до_3.jpg',
+    'после_3': 'img/после_3.jpg'
+  };
+
+  // Подставляем реальные пути к фото (заглушки)
+  document.querySelectorAll('.gallery-slide__img').forEach(img => {
+    const key = img.getAttribute('data-src');
+    if (key && galleryImages[key]) {
+      img.src = galleryImages[key];
+    } else {
+      // Если картинки нет — показываем плейсхолдер
+      img.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"%3E%3Crect width="400" height="300" fill="%23f0f2f5"/%3E%3Ctext x="200" y="150" font-family="Arial" font-size="16" fill="%23999" text-anchor="middle"%3E%3C%2Ftext%3E%3C%2Fsvg%3E';
+    }
+  });
+
+  // Создаём точки-индикаторы
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'gallery-slider__dot' + (i === 0 ? ' is-active' : '');
+    dot.setAttribute('data-index', i);
+    dot.addEventListener('click', () => goToSlide(i));
+    sliderDots.appendChild(dot);
+  }
+
+  function goToSlide(index) {
+    if (index < 0) index = totalSlides - 1;
+    if (index >= totalSlides) index = 0;
+    currentSlide = index;
+    sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+    // Обновляем активную точку
+    document.querySelectorAll('.gallery-slider__dot').forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === currentSlide);
+    });
+  }
+
+  sliderPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
+  sliderNext.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+  // Клавиатурная навигация
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+  });
+
+  // Свайп для мобильных
+  let touchStartX = 0;
+  let touchEndX = 0;
+  const slider = document.getElementById('gallerySlider');
+
+  slider.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+
+  slider.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goToSlide(currentSlide + 1);
+      else goToSlide(currentSlide - 1);
+    }
+  });
 });
+
+  // ==========================================================================
+  // 9. ССЫЛКИ НА МЕССЕНДЖЕРЫ (ЗАГЛУШКИ)
+  // ==========================================================================
+  const whatsappLink = document.getElementById('whatsapp-link');
+  const telegramLink = document.getElementById('telegram-link');
+
+  // Ссылки-заглушки — замените на свои
+  const WHATSAPP_URL = 'https://wa.me/79266969673';  // Вставьте свою ссылку на WhatsApp
+  const TELEGRAM_URL = 'https://t.me/Lane_stroy';   // Вставьте свою ссылку на Telegram
+
+  if (whatsappLink) {
+    whatsappLink.href = WHATSAPP_URL;
+  }
+
+  if (telegramLink) {
+    telegramLink.href = TELEGRAM_URL;
+  }
