@@ -4,7 +4,7 @@ const HEADERS={
  'X-Frame-Options':'DENY',
  'Referrer-Policy':'strict-origin-when-cross-origin',
  'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()',
- 'Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.yandex.ru https://*.yandex.com https://*.yandex.net; connect-src 'self' https://*.yandex.ru https://*.yandex.com https://*.yandex.net wss://*.yandex.ru wss://*.yandex.com; frame-src 'self' https://mc.yandex.ru https://mc.yandex.com"
+ 'Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' __JSON_LD_HASHES__ https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.yandex.ru https://*.yandex.com https://*.yandex.net; connect-src 'self' https://*.yandex.ru https://*.yandex.com https://*.yandex.net wss://*.yandex.ru wss://*.yandex.com; frame-src 'self' https://mc.yandex.ru https://mc.yandex.com"
 };
 const ORIGINS=new Set(['https://pvz-podkluch.com','https://www.pvz-podkluch.com','https://pvz-podkluch.boiledturnip17.chatgpt.site','http://127.0.0.1:8767']);
 const SERVICES=new Set(['Подготовка планировки','Стяжка, стены, плитка','Покраска, потолок','Электрика и водоснабжение','Сборка мебели и стеллажей','Установка брендинга','Заказ материалов мебели','Установка вывесок и камер','Подготовка и согласование проектов','Электронный замок','Косметический ремонт + стены','Поклейка обоев','Электрика','Установка вывесок','Установка камер','Согласование вывесок']);
@@ -150,7 +150,12 @@ export async function fetchApplication(request,env,ctx,assets){
  let response;
  try{
   const url=new URL(request.url),path=decodeURIComponent(url.pathname);
-  if(!ORIGINS.has(url.origin))response=fail(400,'Invalid host');
+  const publicHost=['pvz-podkluch.com','www.pvz-podkluch.com'].includes(url.host);
+  const isPage=path==='/'||path==='/index.html'||['/stoimost-remonta-pvz/','/podgotovka-pomescheniya-pvz/'].includes(path);
+  if(publicHost&&(url.protocol==='http:'||url.host==='www.pvz-podkluch.com'))response=new Response(null,{status:308,headers:{Location:'https://pvz-podkluch.com'+url.pathname+url.search}});
+  else if(!ORIGINS.has(url.origin))response=fail(400,'Invalid host');
+  else if(['GET','HEAD'].includes(request.method)&&path==='/index.html')response=new Response(null,{status:308,headers:{Location:'https://pvz-podkluch.com/'+url.search}});
+  else if(['GET','HEAD'].includes(request.method)&&['/stoimost-remonta-pvz','/podgotovka-pomescheniya-pvz'].includes(path))response=new Response(null,{status:308,headers:{Location:path+'/'+url.search}});
   else if(path==='/api/lead'&&request.method==='POST')response=await submitLead(request,env);
   else if(path==='/api/telegram'&&request.method==='POST')response=await webhook(request,env);
   else if(path==='/healthz'&&request.method==='GET')response=json({status:'ok'});
@@ -159,6 +164,7 @@ export async function fetchApplication(request,env,ctx,assets){
    const bytes=Uint8Array.from(atob(asset.body),c=>c.charCodeAt(0));
    response=new Response(request.method==='HEAD'?null:bytes,{headers:{'Content-Type':asset.type,'Cache-Control':asset.type.startsWith('text/html')?'no-cache':'public, max-age=3600'}});
   }else response=fail(404,'Not found');
+  if(path.startsWith('/api/')||path==='/healthz'||response.status>=400||(!publicHost&&isPage))response.headers.set('X-Robots-Tag','noindex');
  }catch{response=fail(500,'Временная ошибка. Попробуйте позже.');}
  const headers=new Headers(response.headers);
  for(const [key,value]of Object.entries(HEADERS))headers.set(key,value);

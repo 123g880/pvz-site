@@ -3218,3 +3218,50 @@ input:not([type=checkbox]) {
 }
 
 .form-honeypot{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;}
+
+/* Planning pages share the site's typography and graphite palette. */
+.planning { background:var(--canvas); border-top:1px solid var(--line); }
+.planning__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.planning-card { display:flex; flex-direction:column; align-items:flex-start; gap:20px; padding:32px; border:1px solid var(--line); background:#f4f2ed; }
+.planning-card h3 { font-size:clamp(24px,2.4vw,32px); }
+.planning-card p { color:var(--muted); font-size:16px; max-width:48ch; }
+.planning-card .text-link { margin-top:auto; padding-top:8px; border-bottom:1px solid currentColor; }
+.planning-card:hover { border-color:var(--graphite); }
+.planning-card:focus-visible { outline:2px solid var(--graphite); outline-offset:4px; }
+.breadcrumbs { display:flex; flex-wrap:wrap; gap:8px 12px; padding-top:32px; color:var(--muted); font-size:14px; }
+.breadcrumbs a { text-decoration:underline; text-underline-offset:3px; }
+.guide-page { background:var(--canvas); }
+.guide-heading { padding:56px 0 48px; max-width:900px; }
+.guide-heading h1 { margin:16px 0 24px; font-size:clamp(36px,4.7vw,64px); }
+.guide-lead { max-width:68ch; color:var(--muted); font-size:clamp(18px,2vw,21px); }
+.guide-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,340px); gap:80px; align-items:start; }
+.guide-content { min-width:0; max-width:760px; font-size:17px; line-height:1.75; }
+.guide-content section { margin-bottom:48px; }
+.guide-content h2 { font-size:clamp(25px,2.5vw,32px); margin-bottom:20px; }
+.guide-content p+p { margin-top:16px; }
+.guide-factors { margin:24px 0; }
+.guide-factors>div { padding:20px 0; border-top:1px solid var(--line); }
+.guide-factors dt { font-weight:600; margin-bottom:6px; }
+.guide-factors dd { margin:0; color:var(--muted); }
+.guide-list { margin:20px 0; padding-left:24px; }
+.guide-list li { padding-left:6px; margin-bottom:14px; }
+.guide-aside { position:sticky; top:120px; padding:28px; border:1px solid var(--line); background:#f4f2ed; display:flex; flex-direction:column; align-items:flex-start; gap:20px; }
+.guide-aside h2 { font-size:25px; }
+.guide-aside p { color:var(--muted); font-size:16px; }
+.guide-aside .btn { width:100%; justify-content:center; }
+.guide-aside .text-link { font-size:18px; }
+.guide-related { margin:16px 0 64px; padding:28px 0; border-top:1px solid var(--line); display:flex; flex-direction:column; align-items:flex-start; gap:16px; }
+.guide-related>a { font-size:18px; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:900px) {
+ .guide-layout { grid-template-columns:minmax(0,1fr); gap:12px; }
+ .guide-aside { position:static; margin-bottom:40px; max-width:560px; }
+ .guide-heading { padding:40px 0; }
+}
+@media(max-width:600px) {
+ .planning__grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+ .planning-card { padding:24px; }
+ .guide-content { font-size:16px; }
+ .guide-heading h1 { font-size:36px; }
+ .guide-content section { margin-bottom:36px; }
+ .guide-aside { padding:24px; }
+}
