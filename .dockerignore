@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+node_modules
+dist
+work
+*.zip
+*.tar.gz
+*.log
+*.sqlite*
+active_leads.json
+subscribers.json

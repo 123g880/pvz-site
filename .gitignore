@@ -10,3 +10,7 @@ __pycache__/
 *.pyc
 active_leads.json
 subscribers.json
+work/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

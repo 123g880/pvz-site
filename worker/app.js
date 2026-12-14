@@ -7,6 +7,7 @@ const HEADERS={
  'Content-Security-Policy':"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' __JSON_LD_HASHES__ https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.yandex.ru https://*.yandex.com https://*.yandex.net; connect-src 'self' https://*.yandex.ru https://*.yandex.com https://*.yandex.net wss://*.yandex.ru wss://*.yandex.com; frame-src 'self' https://mc.yandex.ru https://mc.yandex.com"
 };
 const ORIGINS=new Set(['https://pvz-podkluch.com','https://www.pvz-podkluch.com','https://pvz-podkluch.boiledturnip17.chatgpt.site','http://127.0.0.1:8767']);
+const allowedOrigin=(origin,env)=>ORIGINS.has(origin)||!!env.PUBLIC_ORIGIN&&origin===env.PUBLIC_ORIGIN;
 const SERVICES=new Set(['Подготовка планировки','Стяжка, стены, плитка','Покраска, потолок','Электрика и водоснабжение','Сборка мебели и стеллажей','Установка брендинга','Заказ материалов мебели','Установка вывесок и камер','Подготовка и согласование проектов','Электронный замок','Косметический ремонт + стены','Поклейка обоев','Электрика','Установка вывесок','Установка камер','Согласование вывесок']);
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const managers=env=>[...new Set(String(env.MANAGER_IDS||'').split(',').map(s=>s.trim()).filter(s=>/^[1-9][0-9]{0,15}$/.test(s)))];
@@ -71,7 +72,7 @@ async function telegram(env,method,data){
 }
 async function submitLead(request,env){
  const origin=request.headers.get('origin');
- if(origin&&!ORIGINS.has(origin)||request.headers.get('sec-fetch-site')==='cross-site')return fail(403,'Недопустимый источник запроса.');
+ if(origin&&!allowedOrigin(origin,env)||request.headers.get('sec-fetch-site')==='cross-site')return fail(403,'Недопустимый источник запроса.');
  let payload;
  try{payload=await bodyJSON(request);}catch(error){return fail(error.status||400,'Некорректный запрос.');}
  const data=validate(payload);
@@ -153,7 +154,7 @@ export async function fetchApplication(request,env,ctx,assets){
   const publicHost=['pvz-podkluch.com','www.pvz-podkluch.com'].includes(url.host);
   const isPage=path==='/'||path==='/index.html'||['/stoimost-remonta-pvz/','/podgotovka-pomescheniya-pvz/'].includes(path);
   if(publicHost&&(url.protocol==='http:'||url.host==='www.pvz-podkluch.com'))response=new Response(null,{status:308,headers:{Location:'https://pvz-podkluch.com'+url.pathname+url.search}});
-  else if(!ORIGINS.has(url.origin))response=fail(400,'Invalid host');
+  else if(!allowedOrigin(url.origin,env))response=fail(400,'Invalid host');
   else if(['GET','HEAD'].includes(request.method)&&path==='/index.html')response=new Response(null,{status:308,headers:{Location:'https://pvz-podkluch.com/'+url.search}});
   else if(['GET','HEAD'].includes(request.method)&&['/stoimost-remonta-pvz','/podgotovka-pomescheniya-pvz'].includes(path))response=new Response(null,{status:308,headers:{Location:path+'/'+url.search}});
   else if(path==='/api/lead'&&request.method==='POST')response=await submitLead(request,env);

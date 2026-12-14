@@ -2,9 +2,12 @@
   "name": "pvz-podkluch",
   "private": true,
   "type": "module",
+  "engines": {"node": ">=24"},
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
-    "check:seo": "node scripts/check-seo.mjs"
+    "check:seo": "node scripts/check-seo.mjs",
+    "start": "node server/index.mjs",
+    "test:server": "node scripts/test-server.mjs"
   }
 }
